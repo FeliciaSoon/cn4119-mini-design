@@ -8,7 +8,7 @@ density = 984.006   # kg/m^3
 viscosity = 0.49    # cP
 k = 0.606           # W/m.K
 Q_needed = 554800/3.6  # J/s  (required condenser duty)
-g = 9.81            # m/s^2
+g = 9.81            # m/s2
 
 # Cooling tower inlet air (measured site average)
 TA_IN = 26.1          # C
@@ -50,12 +50,12 @@ def heat_exchanger(num, l, flow, tcold_in, tcold_out):
     ai_total = ai * num
 
     # cooling water side
-    vflow = flow / 1000.0          # L/s -> m^3/s
-    q = vflow / num                # per tube m^3/s
+    vflow = flow / 1000.0          # L/s -> m3/s
+    q = vflow / num                # per tube m3/s
     v = q / ((pi/4.0) * D_o**2)    # m/s
     Re = (density * v * D_o) / (viscosity/1000.0)
     Nu = Nu_our(Re)
-    hi = Nu * k / D_o              # W/m^2.K
+    hi = Nu * k / D_o              # W/m2-K
 
     # film
     thot_in = 84.26
@@ -120,8 +120,8 @@ def cooling_tower(tw_in, tw_out, flow, diameter, ta_out):
     cross_sec = (pi * diameter**2) / 4.0
     flowair, loss = ct_balance(ta_out)  # kg/s dry air, kg/s water loss
 
-    gg = flowair / cross_sec * (1.0 + Hcal(TA_IN, RH_IN)[1])  # kg/m².s (approx)
-    gl = flow / cross_sec                                   # L/s / m² (proportional)
+    gg = flowair / cross_sec * (1.0 + Hcal(TA_IN, RH_IN)[1])  # kg/m2-s (approx)
+    gl = flow / cross_sec                                     # L/s / m2 (proportional)
 
     # Enthalpy-based NTU
     H_in = Hcal(TA_IN, RH_IN)[0]
@@ -136,8 +136,8 @@ def cooling_tower(tw_in, tw_out, flow, diameter, ta_out):
 
     # HTU correlation (m)
     HTU = 0.61371 * (gg**0.5253) * (gl**-0.1259)
-    height = HTU * NTU                           # m
-    packing_volume = cross_sec * height         # m³
+    height = HTU * NTU                     # m
+    packing_volume = cross_sec * height    # m3
 
     # Capital costs (per yr)
     capital_ct = 0.20 * (170000.0 + 1500.0*(flowair*1.29/1000.0)**0.9) \
@@ -172,7 +172,7 @@ def pump_duty(flow_Lps, total_head_m, eta=0.7):
     flow_Lps     : L/s water flow
     total_head_m : m of liquid (static + friction + CT height)
     """
-    Q = flow_Lps / 1000.0          # m³/s
+    Q = flow_Lps / 1000.0          # m3/s
     P_W = density * g * Q * total_head_m / eta
     return P_W / 1000.0            # kW
 
@@ -185,10 +185,10 @@ def Genetic_Algo():
             random.randint(20, 100),                         # num tubes
             random.uniform(2.0, 10.0),                       # length (m)
             random.uniform(1.0, 100.0),                      # waterflow (L/s)
-            random.uniform(30.0, 40.0),                      # Tw_in (°C)
-            random.uniform(45.0, 50.0),                      # Tw_out (°C)
+            random.uniform(30.0, 40.0),                      # Tw_in (C)
+            random.uniform(45.0, 50.0),                      # Tw_out (C)
             random.choice([0.6,0.65,0.7,0.75,0.8,0.85,0.9]), # CT diameter
-            random.uniform(30.0, 40.0)                       # Ta_out (°C)
+            random.uniform(30.0, 40.0)                       # Ta_out (C)
         ]
         population.append(combi)
 
